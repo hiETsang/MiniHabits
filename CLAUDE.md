@@ -45,11 +45,15 @@ MiniHabits 是一款基于《微习惯》理论的极简习惯养成 iOS 应用�
 - 优先使用系统圆体字体保持一致性
 - 采用卡片化设计语言和 16px 圆角标准
 
+## 开发进度
+@tasks.md
+根据实时任务进展，每完成一个功能请及时更新 tasks 进度文档
+
 产品需求文档：
-@/Users/x/XFiles/ios/MiniHabits/docs/MiniHabits 产品需求文档（PRD）.md
+@docs/MiniHabits 产品需求文档（PRD）.md
 
 开发规范文档：
-@/Users/x/XFiles/ios/MiniHabits/docs/MiniHabits 开发文档.md
+@docs/MiniHabits 开发文档.md
 
 设计规范文档:
-@/Users/x/XFiles/ios/MiniHabits/docs/MiniHabits iOS 设计规范.md
+@docs/MiniHabits iOS 设计规范.md
