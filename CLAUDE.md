@@ -12,20 +12,36 @@ MiniHabits 是一款基于《微习惯》理论的极简习惯养成 iOS 应用�
 
 ## 核心架构
 
-### 数据层
-- **Habit.swift**: 核心数据模型，包含 `Habit` 和 `HabitCompletion` 两个 SwiftData 模型
-- **HabitStore.swift**: 数据访问层，使用 `@Observable` 管理习惯数据的 CRUD 操作
-- **SwiftData**: 数据持久化框架，配置在 `MiniHabitsApp.swift` 的 `ModelContainer` 中
+### 项目结构
+```
+MiniHabits/
+├── App/
+│   └── MiniHabitsApp.swift          # 应用入口，ModelContainer 配置
+├── Models/
+│   ├── Habit.swift                  # 核心数据模型，包含 Habit 和 HabitCompletion
+│   └── HabitStore.swift            # 数据访问层，CRUD 操作管理
+├── Views/
+│   ├── ContentView.swift           # 主 TabView 容器
+│   ├── Home/
+│   │   ├── HomeView.swift          # 首页，习惯管理
+│   │   └── AddHabitView.swift      # 新建/编辑习惯表单
+│   ├── Statistics/
+│   │   └── StatisticsView.swift    # 统计页面，数据可视化
+│   ├── Settings/
+│   │   └── SettingsView.swift      # 设置页面，用户偏好
+│   └── Focus/
+│       └── FocusTimerView.swift    # 专注倒计时界面
+├── Components/
+│   ├── DesignSystem.swift          # 统一设计系统（颜色、字体、间距）
+│   └── Components.swift            # 可重用 UI 组件库
+└── Assets.xcassets/                # 应用资源文件
+```
 
-### 设计系统
-- **DesignSystem.swift**: 统一的设计系统，包含颜色、字体、间距定义和 ViewModifier 扩展
-- **Components.swift**: 可重用的 UI 组件库，如 `HabitCard`、`StatusIndicator`、按钮样式等
-- **CardGradient**: 预定义的渐变色方案，用于习惯卡片背景
-
-### UI 结构
-- **三标签架构**: 首页（习惯管理）、统计页面、设置页面
-- **MVVM 模式**: 使用 SwiftUI 的数据绑定和 `@Observable` 状态管理
-- **响应式设计**: 支持不同屏幕尺寸的自适应布局
+### 架构特点
+- **清晰分层**: 按功能模块组织文件，便于维护和扩展
+- **MVVM 模式**: 使用 SwiftUI 数据绑定和 ObservableObject 状态管理
+- **组件化设计**: 统一的设计系统和可重用组件
+- **SwiftData 集成**: 现代化的数据持久化解决方案
 
 ## 关键设计原则
 - **微习惯理论**: 每个用户最多创建 4 个习惯，专注小目标完成
@@ -45,15 +61,11 @@ MiniHabits 是一款基于《微习惯》理论的极简习惯养成 iOS 应用�
 - 优先使用系统圆体字体保持一致性
 - 采用卡片化设计语言和 16px 圆角标准
 
-## 开发进度
-@tasks.md
-根据实时任务进展，每完成一个功能请及时更新 tasks 进度文档
-
-产品需求文档：
+## 产品需求文档：
 @docs/MiniHabits 产品需求文档（PRD）.md
 
-开发规范文档：
+## 开发规范文档：
 @docs/MiniHabits 开发文档.md
 
-设计规范文档:
+## 设计规范文档:
 @docs/MiniHabits iOS 设计规范.md
